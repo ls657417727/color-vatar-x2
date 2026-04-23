@@ -122,16 +122,20 @@ watchEffect(async () => {
     })
   })
 
+  const viewBoxSize = avatarSize.value / 0.7
+  const translateX = (100 / 400) * viewBoxSize
+  const translateY = (65 / 400) * viewBoxSize
+
   svgContent.value = `
     <svg
       width="${avatarSize.value}"
       height="${avatarSize.value}"
-      viewBox="0 0 ${avatarSize.value / 0.7} ${avatarSize.value / 0.7}"
+      viewBox="0 0 ${viewBoxSize} ${viewBoxSize}"
       preserveAspectRatio="xMidYMax meet"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <g transform="translate(100, 65)">
+      <g transform="translate(${translateX}, ${translateY})">
         ${svgRawList.join('')}
       </g>
     </svg>
