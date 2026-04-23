@@ -13,6 +13,10 @@ export const zh = {
     copied: '已复制',
     downloading: '准备下载',
     close: '关闭',
+    favorite: '收藏',
+    unfavorite: '取消收藏',
+    removeFavorite: '移除',
+    clearFavorites: '清空收藏',
   },
   label: {
     wrapperShape: '头像形状',
@@ -45,5 +49,9 @@ export const zh = {
     downloadingMultiple: '正在下载',
     downloadMultipleTip: '已为你自动生成头像',
     regenerate: '换一批',
+    favoritesTitle: '我的收藏',
+    noFavorites: '暂无收藏的头像',
+    openFavorites: '打开收藏列表',
+    closeFavorites: '关闭收藏列表',
   },
 }

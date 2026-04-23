@@ -38,9 +38,18 @@
               >
                 <VueColorAvatar :id="`avatar-${i}`" :option="opt" :size="280" />
 
-                <button class="download-single" @click="handleDownload(i)">
-                  {{ t('action.download') }}
-                </button>
+                <div class="action-buttons">
+                  <button
+                    class="favorite-btn"
+                    :class="{ 'is-favorite': isAvatarFavorite(opt) }"
+                    @click="handleFavorite(opt)"
+                  >
+                    {{ isAvatarFavorite(opt) ? t('action.unfavorite') : t('action.favorite') }}
+                  </button>
+                  <button class="download-single" @click="handleDownload(i)">
+                    {{ t('action.download') }}
+                  </button>
+                </div>
               </div>
             </template>
           </div>
@@ -56,6 +65,7 @@ import { useI18n } from 'vue-i18n'
 
 import PerfectScrollbar from '@/components/PerfectScrollbar.vue'
 import VueColorAvatar from '@/components/VueColorAvatar.vue'
+import { useFavorites } from '@/hooks'
 import type { AvatarOption } from '@/types'
 import { recordEvent } from '@/utils/ga'
 
@@ -71,8 +81,21 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
+const { isFavorite, toggleFavorite } = useFavorites()
+
 const making = ref(false)
 const madeCount = ref(0)
+
+function isAvatarFavorite(avatarOption: AvatarOption): boolean {
+  return isFavorite(avatarOption)
+}
+
+function handleFavorite(avatarOption: AvatarOption) {
+  toggleFavorite(avatarOption)
+  recordEvent('click_favorite', {
+    event_category: 'click',
+  })
+}
 
 async function handleDownload(avatarIndex) {
   const avatarEle = window.document.querySelector(`#avatar-${avatarIndex}`)
@@ -213,7 +236,7 @@ async function make() {
       align-items: center;
       justify-content: center;
 
-      .download-single {
+      .action-buttons {
         position: absolute;
         bottom: 1rem;
         left: 50%;
@@ -221,27 +244,43 @@ async function make() {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-width: 6.6rem;
+        column-gap: 0.5rem;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .favorite-btn,
+      .download-single {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 5rem;
         height: 2.3rem;
-        margin-left: 1rem;
-        padding: 0 1rem;
+        padding: 0 0.8rem;
         color: var.$color-text;
         font-weight: bold;
         background: var.$color-gray;
-        border-radius: 0.4rem;
         border-radius: 0.6rem;
-        transform: translateX(-50%);
         cursor: pointer;
-        opacity: 0;
-        transition: color 0.2s;
+        transition: color 0.2s, background-color 0.2s;
         user-select: none;
 
         &:hover {
           color: lighten(var.$color-text, 10);
         }
+
+        &.is-favorite {
+          background-color: var.$color-accent;
+          color: #fff;
+
+          &:hover {
+            color: rgba(#fff, 0.9);
+          }
+        }
       }
 
-      &:hover .download-single {
+      &:hover .action-buttons {
         opacity: 1;
       }
     }
