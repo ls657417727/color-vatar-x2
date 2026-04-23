@@ -14,11 +14,7 @@
 
     <div class="favorites-content">
       <template v-if="favorites.length > 0">
-        <div
-          v-for="(item, index) in favorites"
-          :key="item.id"
-          class="favorite-item"
-        >
+        <div v-for="item in favorites" :key="item.id" class="favorite-item">
           <div class="avatar-container" @click="applyAvatar(item.avatarOption)">
             <VueColorAvatar :option="item.avatarOption" :size="80" />
           </div>
@@ -51,12 +47,11 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import IconLeft from '@/assets/icons/icon-back.svg'
 import VueColorAvatar from '@/components/VueColorAvatar.vue'
 import { useAvatarOption, useFavorites } from '@/hooks'
 import type { AvatarOption } from '@/types'
 import { recordEvent } from '@/utils/ga'
-
-import IconLeft from '@/assets/icons/icon-back.svg'
 
 const { t } = useI18n()
 

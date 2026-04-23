@@ -26,7 +26,11 @@
                 :class="{ 'is-favorite': isCurrentFavorite }"
                 @click="handleFavorite"
               >
-                {{ isCurrentFavorite ? t('action.unfavorite') : t('action.favorite') }}
+                {{
+                  isCurrentFavorite
+                    ? t('action.unfavorite')
+                    : t('action.favorite')
+                }}
               </button>
 
               <button

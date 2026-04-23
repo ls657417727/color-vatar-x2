@@ -44,7 +44,11 @@
                     :class="{ 'is-favorite': isAvatarFavorite(opt) }"
                     @click="handleFavorite(opt)"
                   >
-                    {{ isAvatarFavorite(opt) ? t('action.unfavorite') : t('action.favorite') }}
+                    {{
+                      isAvatarFavorite(opt)
+                        ? t('action.unfavorite')
+                        : t('action.favorite')
+                    }}
                   </button>
                   <button class="download-single" @click="handleDownload(i)">
                     {{ t('action.download') }}
