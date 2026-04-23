@@ -13,6 +13,10 @@ export const en = {
     copied: 'Copied',
     downloading: 'Downloading',
     close: 'Close',
+    favorite: 'Favorite',
+    unfavorite: 'Unfavorite',
+    removeFavorite: 'Remove',
+    clearFavorites: 'Clear All',
   },
   label: {
     wrapperShape: 'Avatar Shape',
@@ -45,5 +49,9 @@ export const en = {
     downloadingMultiple: 'Downloading',
     downloadMultipleTip: 'Automatically generated',
     regenerate: 'Regenerate',
+    favoritesTitle: 'My Favorites',
+    noFavorites: 'No favorites yet',
+    openFavorites: 'Open Favorites',
+    closeFavorites: 'Close Favorites',
   },
 }

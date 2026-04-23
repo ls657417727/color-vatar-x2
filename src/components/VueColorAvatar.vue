@@ -126,7 +126,7 @@ watchEffect(async () => {
     <svg
       width="${avatarSize.value}"
       height="${avatarSize.value}"
-      viewBox="0 0 ${avatarSize.value / 0.7} ${avatarSize.value / 0.7}"
+      viewBox="0 0 400 400"
       preserveAspectRatio="xMidYMax meet"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
