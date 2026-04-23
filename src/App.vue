@@ -22,6 +22,15 @@
             <div class="action-group">
               <button
                 type="button"
+                class="action-btn action-favorite"
+                :class="{ 'is-favorite': isCurrentFavorite }"
+                @click="handleFavorite"
+              >
+                {{ isCurrentFavorite ? t('action.unfavorite') : t('action.favorite') }}
+              </button>
+
+              <button
+                type="button"
                 class="action-btn action-randomize"
                 @click="handleGenerate"
               >
@@ -78,6 +87,8 @@
       @close=";(avatarListVisible = false), (avatarList = [])"
     />
 
+    <FavoritesSider ref="favoritesSiderRef" />
+
     <Sider>
       <Configurator />
     </Sider>
@@ -85,7 +96,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import ActionBar from '@/components/ActionBar.vue'
@@ -97,8 +108,9 @@ import VueColorAvatar, {
   type VueColorAvatarRef,
 } from '@/components/VueColorAvatar.vue'
 import { ActionType } from '@/enums'
-import { useAvatarOption } from '@/hooks'
+import { useAvatarOption, useFavorites } from '@/hooks'
 import Container from '@/layouts/Container.vue'
+import FavoritesSider from '@/layouts/FavoritesSider.vue'
 import Footer from '@/layouts/Footer.vue'
 import Header from '@/layouts/Header.vue'
 import Sider from '@/layouts/Sider.vue'
@@ -127,6 +139,17 @@ const [avatarOption, setAvatarOption] = useAvatarOption()
 const { t } = useI18n()
 
 const colorAvatarRef = ref<VueColorAvatarRef>()
+
+const { isFavorite, toggleFavorite } = useFavorites()
+
+const isCurrentFavorite = computed(() => isFavorite(avatarOption.value))
+
+function handleFavorite() {
+  toggleFavorite(avatarOption.value)
+  recordEvent('click_favorite', {
+    event_category: 'click',
+  })
+}
 
 function handleGenerate() {
   if (Math.random() <= TRIGGER_PROBABILITY) {
@@ -345,6 +368,17 @@ async function generateMultiple(count = 5 * 6) {
       &[disabled] {
         color: rgba(var.$color-text, 0.5);
         cursor: default;
+      }
+    }
+
+    .action-favorite {
+      &.is-favorite {
+        background-color: var.$color-accent;
+        color: #fff;
+
+        &:hover {
+          color: rgba(#fff, 0.9);
+        }
       }
     }
 
